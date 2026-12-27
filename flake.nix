@@ -25,6 +25,8 @@
         };
 
         devShells.default = craneLib.devShell {
+          # Stop generic Linux binaries from running through the host's nix-ld.
+          NIX_LD = "/nix-ld-disabled";
           packages = with pkgs; [
             cargo-edit
           ];
